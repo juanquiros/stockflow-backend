@@ -119,4 +119,22 @@ export class UsersService {
       select: USER_PUBLIC_SELECT,
     });
   }
+
+  async findByEmailForAuth(email:string) {
+    return this.prisma.user.findFirst({
+      where:{
+        email,
+        deletedAt:null
+      },
+      select:{
+        id:true,
+        name:true,
+        email:true,
+        password:true,
+        updatedAt:true,
+        createdAt:true,
+      }
+    })
+
+  }
 }
